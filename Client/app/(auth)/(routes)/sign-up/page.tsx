@@ -53,8 +53,8 @@ const LecturerRegistrationForm: React.FC = () => {
         first_name: formData.first_name,
         last_name: formData.last_name,
       },
-      University: formData.university,
-      Department: formData.department,
+      university: formData.university,
+      department: formData.department,
     };
 
     try {
