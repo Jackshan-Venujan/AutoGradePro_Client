@@ -7,9 +7,15 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem(ACCESS_TOKEN);
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    // Skip auth for registration and login endpoints
+    const skipAuthEndpoints = ['/api/lecturer/register/', '/api/student/register/', '/api/token/'];
+    const isSkipAuth = skipAuthEndpoints.some(endpoint => config.url?.includes(endpoint));
+    
+    if (!isSkipAuth) {
+      const token = localStorage.getItem(ACCESS_TOKEN);
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
     return config;
   },
